@@ -1,5 +1,6 @@
-import { initializeApp, getApps } from "firebase/app";
-import { getFirestore, initializeFirestore } from "firebase/firestore";
+import { initializeApp, getApps, FirebaseApp } from "firebase/app";
+import { getFirestore, initializeFirestore, Firestore } from "firebase/firestore";
+import { getAuth, GoogleAuthProvider, Auth } from "firebase/auth";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -10,17 +11,28 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+let app: FirebaseApp;
+let db: Firestore = null as unknown as Firestore;
+let auth: Auth = null as unknown as Auth;
+let googleProvider: GoogleAuthProvider = null as unknown as GoogleAuthProvider;
 
-// Initialize Firebase
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+if (typeof window !== "undefined") {
+    // Client-side initialization
+    app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-// Force long-polling to avoid WebSocket hangs in some environments
-const db = initializeFirestore(app, {
-    experimentalForceLongPolling: true,
-});
+    // Force long-polling to avoid WebSocket hangs
+    try {
+        db = initializeFirestore(app, {
+            experimentalForceLongPolling: true,
+        });
+    } catch (e) {
+        // If already initialized, use existing
+        db = getFirestore(app);
+    }
 
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+    // Auth is only needed on client for this app
+    auth = getAuth(app);
+    googleProvider = new GoogleAuthProvider();
+}
 
 export { db, auth, googleProvider };

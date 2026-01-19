@@ -450,7 +450,9 @@ export default function Home() {
         <div className="container">
             <header className={styles.header}>
                 <div>
-                    <h1 className={styles.title}>Welcome back, Family!</h1>
+                    <h1 className={styles.title}>
+                        Welcome back, {user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || 'Family'}!
+                    </h1>
                     <p className={styles.date}>
                         {format(selectedDate, 'EEEE, MMMM do, yyyy')}
                     </p>

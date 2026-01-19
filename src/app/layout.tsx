@@ -34,8 +34,10 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body>
-                <Navbar />
-                <main>{children}</main>
+                <AuthProvider>
+                    <Navbar />
+                    <main>{children}</main>
+                </AuthProvider>
             </body>
         </html>
     )
