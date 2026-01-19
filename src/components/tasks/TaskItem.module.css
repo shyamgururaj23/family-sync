@@ -1,0 +1,129 @@
+.taskItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.checkbox {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 2px solid hsl(var(--border));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    color: white;
+}
+
+.checkbox:hover {
+    border-color: hsl(var(--primary));
+}
+
+.checked {
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+}
+
+.checkbox svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.editGroup {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.editInput {
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    margin: -0.25rem 0;
+    flex-grow: 1;
+}
+
+.editAssignee {
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    width: 120px;
+}
+
+.saveBtn {
+    background: hsl(var(--primary));
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0 0.75rem;
+    height: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.meta {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: hsl(var(--foreground) / 0.5);
+    margin-top: 0.125rem;
+}
+
+.completed .title {
+    text-decoration: line-through;
+    color: hsl(var(--foreground) / 0.5);
+}
+
+.assignee {
+    font-weight: 500;
+    cursor: text;
+}
+
+.deleteBtn {
+    background: transparent;
+    border: none;
+    color: hsl(var(--foreground) / 0.3);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    opacity: 0;
+    margin-left: 0.5rem;
+}
+
+.taskItem:hover .deleteBtn {
+    opacity: 1;
+}
+
+.deleteBtn:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}

@@ -1,0 +1,82 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    outline: none;
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.button:focus-visible {
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--primary));
+}
+
+/* Variants */
+.primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+}
+
+.primary:hover {
+    background: hsl(var(--primary) / 0.9);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.secondary {
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+}
+
+.secondary:hover {
+    background: hsl(var(--secondary) / 0.9);
+}
+
+.ghost {
+    background: transparent;
+    color: hsl(var(--foreground));
+}
+
+.ghost:hover {
+    background: hsl(var(--foreground) / 0.05);
+}
+
+.danger {
+    background: hsl(0, 80%, 60%);
+    color: white;
+}
+
+.danger:hover {
+    background: hsl(0, 80%, 50%);
+}
+
+/* Sizes */
+.sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+}
+
+.md {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 1rem;
+}
+
+.lg {
+    height: 3.25rem;
+    padding: 0 2rem;
+    font-size: 1.125rem;
+}
+
+.fullWidth {
+    width: 100%;
+}
