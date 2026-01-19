@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { Navbar } from '@/components/layout/Navbar'
+import Navbar from '@/components/layout/Navbar'
+import { AuthProvider } from "@/components/auth/AuthProvider";
 
 export const metadata: Metadata = {
     title: 'Family Sync',

@@ -15,6 +15,10 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import styles from './page.module.css';
+import Navbar from '@/components/layout/Navbar'; // Added
+import { format, parseISO, isSameDay } from 'date-fns'; // Added
+import { useAuth } from "@/components/auth/AuthProvider"; // Added
+import { useRouter } from 'next/navigation'; // Added
 
 interface ScheduleEvent {
     id: string;
@@ -26,6 +30,9 @@ interface ScheduleEvent {
 }
 
 export default function SchedulePage() {
+    const { user, loading: authLoading } = useAuth(); // Modified: Renamed loading to authLoading to avoid conflict
+    const router = useRouter(); // Added
+
     const [events, setEvents] = useState<ScheduleEvent[]>([]);
     const [loading, setLoading] = useState(true);
     const [isAdding, setIsAdding] = useState(false);
@@ -36,8 +43,15 @@ export default function SchedulePage() {
     const [type, setType] = useState('activity');
     const [duration, setDuration] = useState('');
 
+    // Auth Protection
     useEffect(() => {
-        if (!db) return;
+        if (!authLoading && !user) {
+            router.push('/login');
+        }
+    }, [user, authLoading, router]);
+
+    useEffect(() => {
+        if (!user || !db) return; // Modified: Added user check
 
         // Order by time roughly as a string string for now, or createdAt
         // ideally we'd parse time, but simple string sort works for fixed format (HH:MM AM/PM) if consistent

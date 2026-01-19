@@ -1,18 +1,31 @@
 import Link from 'next/link';
+import { usePathname } from "next/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
 import styles from './Navbar.module.css';
 
-export const Navbar = () => {
+export default function Navbar() {
+    const pathname = usePathname();
+    const { user, logout } = useAuth();
+
+    // Don't show navbar on login page
+    if (pathname === '/login') return null;
+
     return (
-        <nav className={styles.nav}>
-            <div className={`container ${styles.container}`}>
-                <Link href="/" className={styles.logo}>
-                    FamilySync
+        <nav className={styles.navbar}>
+            <div className={styles.logo}>Family Sync</div>
+            <div className={styles.links}>
+                <Link href="/" className={`${styles.link} ${pathname === '/' ? styles.active : ''}`}>
+                    Home
                 </Link>
-                <div className={styles.links}>
-                    <Link href="/tasks" className={styles.link}>Tasks</Link>
-                    <Link href="/schedule" className={styles.link}>Schedule</Link>
-                </div>
+                <Link href="/schedule" className={`${styles.link} ${pathname === '/schedule' ? styles.active : ''}`}>
+                    Schedule
+                </Link>
+                {user && (
+                    <button onClick={logout} className={styles.logoutBtn}>
+                        Sign Out
+                    </button>
+                )}
             </div>
         </nav>
     );
-};
+}

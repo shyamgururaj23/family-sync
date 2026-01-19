@@ -10,6 +10,8 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
+
 // Initialize Firebase
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
@@ -18,4 +20,7 @@ const db = initializeFirestore(app, {
     experimentalForceLongPolling: true,
 });
 
-export { db };
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+export { db, auth, googleProvider };

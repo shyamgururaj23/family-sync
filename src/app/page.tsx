@@ -42,9 +42,18 @@ import {
 } from '@dnd-kit/sortable';
 
 import { useRouter } from 'next/navigation';
+import { useAuth } from "@/components/auth/AuthProvider";
 
 export default function Home() {
+    const { user, loading } = useAuth();
     const router = useRouter();
+
+    useEffect(() => {
+        if (!loading && !user) {
+            router.push('/login');
+        }
+    }, [user, loading, router]);
+
     const [selectedDate, setSelectedDate] = useState(new Date());
 
     // Initialize with some dummy data for today/tomorrow
@@ -53,7 +62,7 @@ export default function Home() {
 
     // Subscribe to Firestore updates
     useEffect(() => {
-        if (!db) return;
+        if (!db || !user) return; // Only fetch if user is logged in
 
         const q = query(collection(db, "tasks"), orderBy("createdAt", "desc"));
 
